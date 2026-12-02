@@ -153,7 +153,7 @@ def render_one(fact, channel, index):
     credits = folder / f"{stem}-credits.txt"
     background = folder / f"{stem}-fond.jpg"
 
-    voiceover = make_voiceover(fact)
+    voiceover = make_voiceover(fact, channel)
     asyncio.run(create_audio(voiceover, VOICES[channel["slug"]], audio))
     duration = audio_duration(audio)
     subtitles.write_text(make_srt(voiceover, duration), encoding="utf-8")
