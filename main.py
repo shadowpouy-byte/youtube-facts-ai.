@@ -24,8 +24,7 @@ CHANNELS = [
 
 
 def load_facts():
-    path = ROOT / "facts.json"
-    with path.open(encoding="utf-8") as file:
+    with (ROOT / "facts.json").open(encoding="utf-8") as file:
         facts = json.load(file)
     if not isinstance(facts, list) or not facts:
         raise ValueError("facts.json doit contenir une liste non vide.")
@@ -63,7 +62,7 @@ def make_srt(voiceover, target_seconds):
     # Découpe en phrases et répartit le temps selon leur longueur.
     sentences = [
         part.strip()
-        for part in re.split(r"(?<=[.!?])\\s+", voiceover.replace("\\n", " "))
+        for part in re.split(r"(?<=[.!?])\s+", voiceover.replace("\n", " "))
         if part.strip()
     ]
     if not sentences:
@@ -77,10 +76,10 @@ def make_srt(voiceover, target_seconds):
         start = cursor
         end = cursor + duration
         blocks.append(
-            f"{index}\\n{timestamp(start)} --> {timestamp(end)}\\n{sentence}"
+            f"{index}\n{timestamp(start)} --> {timestamp(end)}\n{sentence}"
         )
         cursor = end
-    return "\\n\\n".join(blocks) + "\\n"
+    return "\n\n".join(blocks) + "\n"
 
 
 def make_draft(fact, channel):
@@ -142,7 +141,7 @@ def main():
                 make_draft(fact, channel), encoding="utf-8"
             )
             (channel_dir / f"{filename}.txt").write_text(
-                voiceover + "\\n", encoding="utf-8"
+                voiceover + "\n", encoding="utf-8"
             )
             (channel_dir / f"{filename}.srt").write_text(
                 make_srt(voiceover, channel["seconds"]), encoding="utf-8"
@@ -150,7 +149,7 @@ def main():
             print(f"Brouillon, voix off et sous-titres créés : {filename}")
             total += 1
 
-    print(f"\\nTerminé : {total} lots créés dans le dossier output/.")
+    print(f"\nTerminé : {total} lots créés dans le dossier output/.")
     print("Aucune vidéo n'a été publiée ni mise en ligne.")
 
 
