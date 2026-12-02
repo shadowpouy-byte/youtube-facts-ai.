@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 OUTPUT = ROOT / "output"
-MAX_VIDEOS = int(os.getenv("MAX_VIDEOS", "110"))
+MAX_VIDEOS = int(os.getenv("MAX_VIDEOS", "10"))
 START_INDEX = int(os.getenv("START_INDEX", "0"))
 
 CHANNELS = [{
