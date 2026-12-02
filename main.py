@@ -11,14 +11,14 @@ CHANNELS = [
         "name": "Faits Incroyables",
         "slug": "faits-incroyables",
         "tone": "énergique, mystérieux et accessible",
-        "seconds": 20,
+        "seconds": 40,
         "hashtags": "#faits #incroyable #shorts",
     },
     {
         "name": "Le Saviez-Vous",
         "slug": "le-saviez-vous",
         "tone": "curieux, clair et pédagogique",
-        "seconds": 25,
+        "seconds": 45,
         "hashtags": "#savoirculture #culturegenerale #shorts",
     },
 ]
