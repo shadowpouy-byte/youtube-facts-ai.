@@ -11,9 +11,9 @@ Ce dépôt prépare automatiquement des **brouillons en français** pour deux ch
 - un texte de voix off ;
 - un découpage visuel ;
 - une description et des hashtags ;
-- une liste de vérifications avant publication.
+- une liste de vérifications avant publication ;\n- un fichier `.txt` prêt à importer dans un outil de voix off ;\n- un fichier `.srt` de sous-titres synchronisés approximativement sur la durée cible.
 
-Les fichiers sont créés dans `output/`.
+Les fichiers sont créés dans `output/`. Pour chaque fait et chaque chaîne, le programme exporte aussi le texte de voix off en `.txt` et des sous-titres `.srt` avec minutage automatique approximatif.
 
 ## Lancer sur un ordinateur
 
@@ -35,7 +35,7 @@ Dans l'onglet **Actions**, lancer manuellement le workflow **Générer les broui
 
 ## Ce qui n'est pas encore automatisé
 
-Ce projet ne génère pas encore les voix, les images ou le montage final et ne publie rien sur YouTube. Il ne demande aucun mot de passe ni clé API. La génération vidéo et toute publication devront être configurées séparément, avec les autorisations appropriées et une vérification humaine avant mise en ligne.
+Ce projet ne génère pas encore de fichier audio vocal, d'images ou de montage final et ne publie rien sur YouTube. Il ne demande aucun mot de passe ni clé API. La génération vidéo et toute publication devront être configurées séparément, avec les autorisations appropriées et une vérification humaine avant mise en ligne.
 
 ## Sécurité et qualité
 
