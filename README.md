@@ -34,7 +34,7 @@ Le workflow **Générer les contenus YouTube** démarre manuellement depuis l'on
 
 ## Limites actuelles
 
-La première version utilise un fond graphique uni : elle n'ajoute pas encore de séquences vidéo ou d'images réelles. Elle ne publie rien sur YouTube. Les vidéos doivent être visionnées et vérifiées avant toute publication.
+Le générateur cherche des images sur Wikimedia Commons et n'utilise que les licences réutilisables qu'il sait identifier, avec un fichier de crédits. Si aucune image adaptée n'est trouvée, il crée un fond graphique original. Elle ne publie rien sur YouTube. Les vidéos doivent être visionnées et vérifiées avant toute publication.
 
 ## Sécurité et qualité
 
