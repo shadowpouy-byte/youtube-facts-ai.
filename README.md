@@ -11,7 +11,7 @@ Ce dépôt prépare automatiquement des **brouillons en français** pour deux ch
 - un texte de voix off ;
 - un découpage visuel ;
 - une description et des hashtags ;
-- une liste de vérifications avant publication ;\n- un fichier `.txt` prêt à importer dans un outil de voix off ;\n- un fichier `.srt` de sous-titres synchronisés approximativement sur la durée cible.
+- une liste de vérifications avant publication ;\n- un fichier `.txt` prêt à importer dans un outil de voix off ;\n- un fichier `.srt` de sous-titres ;\n- un fichier audio `.mp3` généré par synthèse vocale ;\n- une vidéo verticale `.mp4` en 1080 × 1920 avec fond graphique et sous-titres.
 
 Les fichiers sont créés dans `output/`. Pour chaque fait et chaque chaîne, le programme exporte aussi le texte de voix off en `.txt` et des sous-titres `.srt` avec minutage automatique approximatif.
 
@@ -31,11 +31,11 @@ Modifier `facts.json`. Chaque fait doit contenir les trois champs texte `title`,
 
 ## Lancer depuis GitHub
 
-Dans l'onglet **Actions**, lancer manuellement le workflow **Générer les brouillons**. GitHub préparera les fichiers et les proposera comme artefact à récupérer.
+Dans l'onglet **Actions**, lancer manuellement le workflow **Générer les contenus YouTube**. GitHub installe FFmpeg et la synthèse vocale, crée les scripts, les audios, les sous-titres et les vidéos verticales, puis les regroupe dans l'artefact `contenus-youtube` à récupérer.
 
 ## Ce qui n'est pas encore automatisé
 
-Ce projet ne génère pas encore de fichier audio vocal, d'images ou de montage final et ne publie rien sur YouTube. Il ne demande aucun mot de passe ni clé API. La génération vidéo et toute publication devront être configurées séparément, avec les autorisations appropriées et une vérification humaine avant mise en ligne.
+Ce projet ne génère pas encore d'images ou de montage avec des séquences vidéo réelles : la première version utilise un fond graphique animé très simple et ne publie rien sur YouTube. Il ne demande aucun mot de passe ni clé API. La génération vidéo et toute publication devront être configurées séparément, avec les autorisations appropriées et une vérification humaine avant mise en ligne.
 
 ## Sécurité et qualité
 
