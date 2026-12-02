@@ -105,8 +105,12 @@ def commons_image(query, destination):
         with urllib.request.urlopen(request, timeout=20) as response:
             payload = json.loads(response.read().decode("utf-8"))
         pages = payload.get("query", {}).get("pages", {})
+        keywords = [word.lower() for word in query.split() if len(word) > 3]
         allowed = ("CC0", "Public domain", "CC BY", "CC BY-SA")
         for page in pages.values():
+            page_title = page.get("title", "").lower()
+            if keywords and not any(word in page_title for word in keywords):
+                continue
             info = (page.get("imageinfo") or [{}])[0]
             meta = info.get("extmetadata", {})
             license_name = meta.get("LicenseShortName", {}).get("value", "")
@@ -152,7 +156,7 @@ def render_one(fact, channel, index):
     subtitles.write_text(make_srt(voiceover, duration), encoding="utf-8")
     title_file.write_text(textwrap.fill(fact["title"], width=24), encoding="utf-8")
 
-    image_info = commons_image(fact["title"], background)
+    image_info = commons_image(fact.get("visual_query", fact["title"]), background)
     if image_info:
         credit_text = (
             f"Image : {image_info['title']}\n"
@@ -175,7 +179,7 @@ def render_one(fact, channel, index):
         "fontcolor=white:fontsize=68:x=(w-text_w)/2:y=250:"
         "box=1:boxcolor=0x5D3A80@0.82:boxborderw=30,"
         f"subtitles={subtitles}:force_style="
-        "'FontName=DejaVu Sans,FontSize=50,Outline=3,Shadow=1,Alignment=2,MarginV=300'"
+        "'FontName=DejaVu Sans,FontSize=10,Outline=2,Shadow=1,Alignment=2,MarginV=18'"
     )
     run([
         "ffmpeg", "-y", "-loop", "1", "-i", str(background), "-i", str(audio),
