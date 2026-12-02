@@ -5,7 +5,7 @@ from pathlib import Path
 
 import edge_tts
 
-from main import CHANNELS, load_facts, make_srt, make_voiceover
+from main import CHANNELS, load_facts, make_srt, make_voiceover, slugify
 
 ROOT = Path(__file__).parent
 OUTPUT = ROOT / "output"
@@ -40,7 +40,7 @@ async def create_audio(text, voice, destination):
 def render_one(fact, channel, index):
     folder = OUTPUT / channel["slug"]
     folder.mkdir(parents=True, exist_ok=True)
-    stem = f"{index:02d}-{fact['title'].lower().replace(' ', '-')}"
+    stem = f"{index:02d}-{slugify(fact['title'])}"
     audio = folder / f"{stem}.mp3"
     subtitles = folder / f"{stem}.srt"
     title_file = folder / f"{stem}-titre.txt"
