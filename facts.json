@@ -33,5 +33,101 @@
     "source": "NOAA — https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-causes-lightning-and-thunder",
     "visual_query": "Lightning",
     "narration": "Un éclair ne fait pas que produire une lumière impressionnante. Le passage de la décharge chauffe très rapidement l'air qui se trouve sur son trajet. Cet air peut atteindre environ 30 000 degrés Celsius, soit près de cinq fois la température de la surface du Soleil. C'est cette forte chaleur qui provoque aussi l'expansion rapide de l'air et le tonnerre."
+  },
+  {
+    "title": "Saturne pourrait flotter dans l'eau",
+    "fact": "La densité moyenne de Saturne est inférieure à celle de l'eau.",
+    "source": "NASA Science — https://science.nasa.gov/saturn/facts/",
+    "visual_query": "Saturn planet",
+    "visual_queries": [
+      "Saturn planet rings",
+      "Saturn Cassini spacecraft",
+      "Saturn atmosphere closeup"
+    ],
+    "narration": "Imagine une planète géante que l'on pourrait placer dans un immense océan imaginaire. Saturne a une densité moyenne plus faible que celle de l'eau. Cela ne veut évidemment pas dire qu'on pourrait vraiment la mettre dans une baignoire : Saturne est une planète gazeuse gigantesque, et aucun océan assez grand n'existe. Mais cette comparaison montre à quel point elle est peu dense pour sa taille. Ses magnifiques anneaux sont composés surtout de morceaux de glace et de roche."
+  },
+  {
+    "title": "Uranus tourne presque couchée",
+    "fact": "L'axe de rotation d'Uranus est incliné d'environ 98 degrés : la planète tourne presque sur le côté.",
+    "source": "NASA Science — https://science.nasa.gov/uranus/uranus-facts/",
+    "visual_query": "Uranus planet",
+    "visual_queries": [
+      "Uranus planet blue",
+      "Uranus planet rings",
+      "Uranus Voyager 2"
+    ],
+    "narration": "La plupart des planètes tournent comme des toupies relativement droites. Uranus, elle, est complètement différente : son axe est incliné d'environ 98 degrés. On peut donc dire qu'elle tourne presque couchée sur le côté. Cette orientation extrême entraîne des saisons très particulières. Comme son année dure environ 84 années terrestres, certaines régions peuvent rester très longtemps dans la lumière ou dans l'obscurité."
+  },
+  {
+    "title": "Neptune a des vents extrêmes",
+    "fact": "Neptune connaît certains des vents les plus rapides du système solaire, pouvant dépasser 2 000 kilomètres par heure.",
+    "source": "NASA Science — https://science.nasa.gov/neptune/neptune-facts/",
+    "visual_query": "Neptune planet",
+    "visual_queries": [
+      "Neptune planet blue",
+      "Neptune Great Dark Spot",
+      "Neptune Voyager 2"
+    ],
+    "narration": "Neptune est très loin du Soleil, mais son atmosphère est loin d'être calme. La planète connaît des vents parmi les plus rapides du système solaire. Ils peuvent dépasser 2 000 kilomètres par heure selon les mesures et estimations scientifiques. C'est étonnant pour un monde si éloigné de notre étoile. Neptune apparaît bleue sur les images, et son atmosphère contient notamment de l'hydrogène, de l'hélium et du méthane."
+  },
+  {
+    "title": "Mercure cache de la glace",
+    "fact": "Malgré sa proximité avec le Soleil, Mercure possède de la glace d'eau dans des cratères polaires qui restent en permanence à l'ombre.",
+    "source": "NASA Science — https://science.nasa.gov/mercury/mercury-facts/",
+    "visual_query": "Mercury planet",
+    "visual_queries": [
+      "Mercury planet surface",
+      "Mercury north pole ice radar",
+      "Mercury MESSENGER spacecraft"
+    ],
+    "narration": "Mercure est la planète la plus proche du Soleil. On pourrait donc penser qu'il est impossible d'y trouver de la glace. Pourtant, des observations ont révélé de la glace d'eau dans certains cratères situés près des pôles. Ces endroits sont si profondément ombragés que la lumière du Soleil ne les atteint jamais directement. La surface de Mercure connaît donc des contrastes étonnants entre des zones brûlantes et des pièges froids."
+  },
+  {
+    "title": "Vénus est plus chaude que Mercure",
+    "fact": "Même si Mercure est plus proche du Soleil, Vénus est la planète la plus chaude grâce à son atmosphère très dense qui piège la chaleur.",
+    "source": "NASA Science — https://science.nasa.gov/venus/venus-facts/",
+    "visual_query": "Venus planet",
+    "visual_queries": [
+      "Venus planet surface radar",
+      "Venus thick atmosphere",
+      "Venus planet Magellan"
+    ],
+    "narration": "Mercure est la planète la plus proche du Soleil, mais ce n'est pas la plus chaude. Cette place revient à Vénus. Son atmosphère extrêmement dense, composée principalement de dioxyde de carbone, retient énormément de chaleur grâce à un puissant effet de serre. Résultat : la température moyenne à sa surface est d'environ 465 degrés Celsius. C'est une véritable fournaise, même si Vénus est plus éloignée du Soleil que Mercure."
+  },
+  {
+    "title": "Mars abrite un volcan géant",
+    "fact": "Olympus Mons, sur Mars, est le plus grand volcan connu du système solaire.",
+    "source": "NASA Science — https://science.nasa.gov/mars/facts/",
+    "visual_query": "Olympus Mons Mars",
+    "visual_queries": [
+      "Olympus Mons Mars volcano",
+      "Mars volcano landscape",
+      "Mars orbital view Olympus Mons"
+    ],
+    "narration": "Sur Mars se trouve Olympus Mons, le plus grand volcan connu du système solaire. Il est si immense qu'il dépasse largement les volcans terrestres. Les scientifiques l'étudient grâce aux images prises depuis l'orbite martienne. Mars possède aussi d'autres volcans gigantesques, car sa croûte et son histoire géologique sont très différentes de celles de la Terre. Imagine découvrir une montagne volcanique de cette taille en explorant une autre planète."
+  },
+  {
+    "title": "Jupiter possède une immense tempête",
+    "fact": "La Grande Tache rouge de Jupiter est une gigantesque tempête observée depuis plusieurs siècles.",
+    "source": "NASA Science — https://science.nasa.gov/jupiter/jupiter-facts/",
+    "visual_query": "Jupiter Great Red Spot",
+    "visual_queries": [
+      "Jupiter Great Red Spot NASA",
+      "Jupiter cloud bands",
+      "Jupiter Juno spacecraft"
+    ],
+    "narration": "Sur Jupiter, une immense tempête attire l'attention des astronomes depuis des siècles : la Grande Tache rouge. Elle apparaît comme une grande zone colorée dans les nuages de la planète. Ce n'est pas une surface solide, mais un gigantesque système de nuages et de vents. Les sondes spatiales ont permis de l'observer de près et de suivre son évolution. Même les planètes géantes peuvent donc avoir une météo spectaculaire."
+  },
+  {
+    "title": "La Terre n'est pas une sphère parfaite",
+    "fact": "La Terre est légèrement aplatie aux pôles et renflée à l'équateur à cause de sa rotation.",
+    "source": "NASA Earth Observatory — https://earthobservatory.nasa.gov/features/ShapeOfEarth",
+    "visual_query": "Earth from space",
+    "visual_queries": [
+      "Earth full disk from space",
+      "Earth horizon from ISS",
+      "Earth globe satellite"
+    ],
+    "narration": "Quand on dessine la Terre, on la représente souvent comme une boule parfaitement ronde. En réalité, elle est légèrement aplatie aux pôles et un peu renflée autour de l'équateur. Cette forme est liée à sa rotation : le mouvement de la planète contribue à créer ce renflement. La différence est faible à l'échelle de la Terre, mais elle compte beaucoup pour les mesures précises et les systèmes de navigation."
   }
 ]
