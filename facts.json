@@ -12,5 +12,26 @@
     "source": "NASA Science — https://science.nasa.gov/venus/venus-facts/",
     "visual_query": "Venus planet",
     "narration": "Sur Vénus, un jour sidéral dure environ 243 jours terrestres, alors que la planète fait le tour du Soleil en environ 225 jours. Autrement dit, elle met plus de temps à tourner sur elle-même qu'à faire une année complète. Vénus tourne aussi dans le sens opposé à la plupart des planètes : le Soleil s'y lèverait à l'ouest."
+  },
+  {
+    "title": "Le coucher de soleil bleu sur Mars",
+    "fact": "Sur Mars, la lumière bleue reste plus près du Soleil couchant à cause de la façon dont les fines poussières de son atmosphère diffusent la lumière.",
+    "source": "NASA Science — https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/",
+    "visual_query": "Mars",
+    "narration": "Sur Mars, le coucher du Soleil peut montrer une lueur bleue près du Soleil. C'est l'inverse de l'effet rouge que nous voyons souvent sur Terre. Les fines poussières de l'atmosphère martienne laissent la lumière bleue pénétrer plus efficacement dans cette direction. Ce phénomène a été observé et photographié par les rovers de la NASA."
+  },
+  {
+    "title": "La Lune s'éloigne de la Terre",
+    "fact": "La Lune s'éloigne lentement de la Terre d'environ 2,5 centimètres par an.",
+    "source": "NASA Science — https://science.nasa.gov/moon/facts/",
+    "visual_query": "Moon",
+    "narration": "La Lune ne reste pas exactement à la même distance de la Terre. Elle s'en éloigne lentement d'environ un pouce, soit à peu près 2,5 centimètres, chaque année. Ce changement est minuscule à l'échelle humaine, mais il est mesurable. La Lune continue donc de s'éloigner très progressivement de notre planète."
+  },
+  {
+    "title": "L'air d'un éclair devient brûlant",
+    "fact": "L'air traversé par un éclair peut atteindre environ 30 000 degrés Celsius, soit près de cinq fois la température de la surface du Soleil.",
+    "source": "NOAA — https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-causes-lightning-and-thunder",
+    "visual_query": "Lightning",
+    "narration": "Un éclair ne fait pas que produire une lumière impressionnante. Le passage de la décharge chauffe très rapidement l'air qui se trouve sur son trajet. Cet air peut atteindre environ 30 000 degrés Celsius, soit près de cinq fois la température de la surface du Soleil. C'est cette forte chaleur qui provoque aussi l'expansion rapide de l'air et le tonnerre."
   }
 ]
