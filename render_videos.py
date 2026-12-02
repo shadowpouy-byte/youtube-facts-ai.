@@ -1,4 +1,5 @@
 import math
+import os
 import random
 import wave
 from pathlib import Path
@@ -208,7 +209,7 @@ def render_one(fact, channel, index):
 def main():
     facts = load_facts()
     for channel in CHANNELS:
-        for index, fact in enumerate(facts, start=int(__import__('os').getenv('START_INDEX', '0')) + 1):
+        for index, fact in enumerate(facts, start=int(os.getenv('START_INDEX', '0')) + 1):
             render_one(fact, channel, index)
     print(f"Génération terminée : {len(facts)*len(CHANNELS)} vidéos.")
     print("Chaque vidéo utilise un diaporama, une musique instrumentale originale, une voix française et des sous-titres.")
