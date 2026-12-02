@@ -109,12 +109,15 @@ def commons_image(query, destination):
         allowed = ("CC0", "Public domain", "CC BY", "CC BY-SA")
         for page in pages.values():
             page_title = page.get("title", "").lower()
-            if keywords and not any(word in page_title for word in keywords):
+            if keywords and keywords[0] not in page_title:
                 continue
             info = (page.get("imageinfo") or [{}])[0]
             meta = info.get("extmetadata", {})
             license_name = meta.get("LicenseShortName", {}).get("value", "")
-            if not any(term.lower() in license_name.lower() for term in allowed):
+            license_upper = license_name.upper()
+            if "NC" in license_upper or "ND" in license_upper:
+                continue
+            if not (license_upper.startswith("CC0") or "PUBLIC DOMAIN" in license_upper or license_upper.startswith("CC BY")):
                 continue
             image_url = info.get("thumburl") or info.get("url")
             if not image_url:
