@@ -6,22 +6,14 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 OUTPUT = ROOT / "output"
 
-CHANNELS = [
-    {
-        "name": "Faits Incroyables",
-        "slug": "faits-incroyables",
-        "tone": "énergique, mystérieux et accessible",
-        "seconds": 40,
-        "hashtags": "#faits #incroyable #shorts",
-    },
-    {
-        "name": "Le Saviez-Vous",
-        "slug": "le-saviez-vous",
-        "tone": "curieux, clair et pédagogique",
-        "seconds": 45,
-        "hashtags": "#savoirculture #culturegenerale #shorts",
-    },
-]
+# Une seule chaîne généraliste : tous les sujets sont réunis au même endroit.
+CHANNELS = [{
+    "name": "Curiosités du monde",
+    "slug": "curiosites-du-monde",
+    "tone": "naturel, vivant, curieux et accessible",
+    "seconds": 55,
+    "hashtags": "#culturegenerale #decouverte #curiosite #shorts",
+}]
 
 
 def load_facts():
@@ -30,28 +22,20 @@ def load_facts():
     if not isinstance(facts, list) or not facts:
         raise ValueError("facts.json doit contenir une liste non vide.")
     for number, fact in enumerate(facts, start=1):
-        for key in ("title", "fact", "source"):
+        for key in ("title", "fact", "source", "narration"):
             if not isinstance(fact.get(key), str) or not fact[key].strip():
-                raise ValueError(f"Fait #{number}: champ '{key}' manquant.")
+                raise ValueError(f"Sujet #{number}: champ '{key}' manquant.")
     return facts
 
 
 def slugify(value):
     value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode("ascii")
-    value = value.lower()
-    value = re.sub(r"[^a-z0-9]+", "-", value)
-    return value.strip("-") or "fait"
+    return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-") or "video"
 
 
 def make_voiceover(fact, channel=None):
-    detail = fact.get("narration", fact["fact"]).strip()
-    if channel and channel["slug"] == "faits-incroyables":
-        intro = "Tu ne vas pas le croire : "
-        outro = "Incroyable, non ?"
-    else:
-        intro = "Le savais-tu ? "
-        outro = "Voilà une info étonnante à retenir !"
-    return f"{intro}{detail}\n\n{outro}"
+    # La narration est écrite comme un texte parlé, sans formule répétitive.
+    return fact["narration"].strip()
 
 
 def timestamp(seconds):
@@ -63,98 +47,73 @@ def timestamp(seconds):
 
 
 def make_srt(voiceover, target_seconds):
-    # Découpe en phrases et répartit le temps selon leur longueur.
-    sentences = [
-        part.strip()
-        for part in re.split(r"(?<=[.!?])\s+", voiceover.replace("\n", " "))
-        if part.strip()
-    ]
+    sentences = [p.strip() for p in re.split(r"(?<=[.!?])\\s+", voiceover.replace("\\n", " ")) if p.strip()]
     if not sentences:
         return ""
-    weights = [max(1, len(sentence.split())) for sentence in sentences]
-    total_weight = sum(weights)
-    cursor = 0.0
-    blocks = []
+    weights = [max(1, len(s.split())) for s in sentences]
+    total = sum(weights)
+    cursor, blocks = 0.0, []
     for index, (sentence, weight) in enumerate(zip(sentences, weights), start=1):
-        duration = target_seconds * weight / total_weight
-        start = cursor
-        end = cursor + duration
-        blocks.append(
-            f"{index}\n{timestamp(start)} --> {timestamp(end)}\n{sentence}"
-        )
-        cursor = end
-    return "\n\n".join(blocks) + "\n"
+        duration = target_seconds * weight / total
+        blocks.append(f"{index}\\n{timestamp(cursor)} --> {timestamp(cursor + duration)}\\n{sentence}")
+        cursor += duration
+    return "\\n\\n".join(blocks) + "\\n"
 
 
 def make_draft(fact, channel):
-    title = fact["title"].strip()
-    source = fact["source"].strip()
     voiceover = make_voiceover(fact, channel)
-    return f"""# {title}
+    scenes = fact.get("visual_queries") or [fact.get("visual_query", fact["title"])]
+    scene_rows = "\\n".join(f"| Scène {i} | {query} |" for i, query in enumerate(scenes, 1))
+    return f"""# {fact["title"]}
 
 **Chaîne :** {channel["name"]}
-**Durée cible :** {channel["seconds"]} secondes
-**Ton :** {channel["tone"]}
+**Catégorie :** {fact.get("category", "Découvertes")}
+**Durée cible :** environ {channel["seconds"]} secondes
+**Style :** narration française naturelle, vivante et conversationnelle
 
 ## Titre proposé
-{title} 😮 #Shorts
+{fact["title"]} #Shorts
 
 ## Script de voix off
 {voiceover}
 
-## Découpage vidéo
-| Temps indicatif | Visuel / texte à l'écran |
+## Découpage visuel
+| Moment | Visuel suggéré |
 |---|---|
-| 0–3 s | Accroche visuelle + question : « Tu savais ça ? » |
-| 3–15 s | Illustration du sujet, avec le mot-clé affiché |
-| 15–35 s | Explication du fait avec des visuels complémentaires |
-| Fin | Rappel du fait + « Tu le savais ? » |
+{scene_rows}
 
-## Description proposée
-{title}
-
-Une petite découverte à partager. Vérifie les informations et les visuels avant publication.
+## Description
+Une découverte expliquée simplement. Prends quelques secondes pour apprendre quelque chose de nouveau.
 
 ## Hashtags
 {channel["hashtags"]}
 
-## Source à vérifier impérativement
-{source}
+## Source à consulter avant publication
+{fact["source"]}
 
 ---
-**Contrôle avant publication**
-- [ ] Source fiable consultée et information confirmée
-- [ ] Visuels autorisés ou libres d'utilisation
-- [ ] Prononciation et sous-titres vérifiés
-- [ ] Vidéo relue par un adulte responsable
+- [ ] Source consultée et fait vérifié
+- [ ] Droits des images et de la musique vérifiés
+- [ ] Voix, sous-titres et montage relus
+- [ ] Vidéo visionnée intégralement avant publication
 """
 
 
 def main():
     facts = load_facts()
-    OUTPUT.mkdir(exist_ok=True)
     total = 0
-
     for channel in CHANNELS:
-        channel_dir = OUTPUT / channel["slug"]
-        channel_dir.mkdir(exist_ok=True)
-        for index, fact in enumerate(facts, start=1):
-            filename = f"{index:02d}-{slugify(fact['title'])}"
-            voiceover = make_voiceover(fact, channel)
-            (channel_dir / f"{filename}.md").write_text(
-                make_draft(fact, channel), encoding="utf-8"
-            )
-            (channel_dir / f"{filename}.txt").write_text(
-                voiceover + "\n", encoding="utf-8"
-            )
-            (channel_dir / f"{filename}.srt").write_text(
-                make_srt(voiceover, channel["seconds"]), encoding="utf-8"
-            )
-            print(f"Brouillon, voix off et sous-titres créés : {filename}")
+        folder = OUTPUT / channel["slug"]
+        folder.mkdir(parents=True, exist_ok=True)
+        for index, fact in enumerate(facts, 1):
+            stem = f"{index:03d}-{slugify(fact['title'])}"
+            voice = make_voiceover(fact, channel)
+            (folder / f"{stem}.md").write_text(make_draft(fact, channel), encoding="utf-8")
+            (folder / f"{stem}.txt").write_text(voice + "\\n", encoding="utf-8")
+            (folder / f"{stem}.srt").write_text(make_srt(voice, channel["seconds"]), encoding="utf-8")
             total += 1
-
-    print(f"\nTerminé : {total} lots créés dans le dossier output/.")
-    print("Aucune vidéo n'a été publiée ni mise en ligne.")
+    print(f"{total} scripts, voix off texte et sous-titres préparés pour une seule chaîne.")
+    print("Les vidéos doivent être rendues puis vérifiées. Rien n'est publié automatiquement.")
 
 
 if __name__ == "__main__":
