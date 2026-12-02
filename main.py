@@ -42,10 +42,51 @@ def slugify(value):
     return value.strip("-") or "fait"
 
 
+def make_voiceover(fact):
+    detail = fact["fact"].strip()
+    return (
+        f"Tu savais que {detail}\n\n"
+        "C'est un fait étonnant, mais bien réel !\n"
+        "Et toi, tu le connaissais ? Dis-le en commentaire !"
+    )
+
+
+def timestamp(seconds):
+    milliseconds = round(seconds * 1000)
+    hours, milliseconds = divmod(milliseconds, 3_600_000)
+    minutes, milliseconds = divmod(milliseconds, 60_000)
+    whole_seconds, milliseconds = divmod(milliseconds, 1000)
+    return f"{hours:02}:{minutes:02}:{whole_seconds:02},{milliseconds:03}"
+
+
+def make_srt(voiceover, target_seconds):
+    # Découpe en phrases et répartit le temps selon leur longueur.
+    sentences = [
+        part.strip()
+        for part in re.split(r"(?<=[.!?])\\s+", voiceover.replace("\\n", " "))
+        if part.strip()
+    ]
+    if not sentences:
+        return ""
+    weights = [max(1, len(sentence.split())) for sentence in sentences]
+    total_weight = sum(weights)
+    cursor = 0.0
+    blocks = []
+    for index, (sentence, weight) in enumerate(zip(sentences, weights), start=1):
+        duration = target_seconds * weight / total_weight
+        start = cursor
+        end = cursor + duration
+        blocks.append(
+            f"{index}\\n{timestamp(start)} --> {timestamp(end)}\\n{sentence}"
+        )
+        cursor = end
+    return "\\n\\n".join(blocks) + "\\n"
+
+
 def make_draft(fact, channel):
     title = fact["title"].strip()
-    detail = fact["fact"].strip()
     source = fact["source"].strip()
+    voiceover = make_voiceover(fact)
     return f"""# {title}
 
 **Chaîne :** {channel["name"]}
@@ -56,10 +97,7 @@ def make_draft(fact, channel):
 {title} 😮 #Shorts
 
 ## Script de voix off
-Tu savais que {detail}
-
-C'est un fait étonnant, mais bien réel !
-Et toi, tu le connaissais ? Dis-le en commentaire !
+{voiceover}
 
 ## Découpage vidéo
 | Temps indicatif | Visuel / texte à l'écran |
@@ -98,13 +136,21 @@ def main():
         channel_dir = OUTPUT / channel["slug"]
         channel_dir.mkdir(exist_ok=True)
         for index, fact in enumerate(facts, start=1):
-            filename = f"{index:02d}-{slugify(fact['title'])}.md"
-            path = channel_dir / filename
-            path.write_text(make_draft(fact, channel), encoding="utf-8")
-            print(f"Brouillon créé : {path.relative_to(ROOT)}")
+            filename = f"{index:02d}-{slugify(fact['title'])}"
+            voiceover = make_voiceover(fact)
+            (channel_dir / f"{filename}.md").write_text(
+                make_draft(fact, channel), encoding="utf-8"
+            )
+            (channel_dir / f"{filename}.txt").write_text(
+                voiceover + "\\n", encoding="utf-8"
+            )
+            (channel_dir / f"{filename}.srt").write_text(
+                make_srt(voiceover, channel["seconds"]), encoding="utf-8"
+            )
+            print(f"Brouillon, voix off et sous-titres créés : {filename}")
             total += 1
 
-    print(f"\nTerminé : {total} brouillons créés dans le dossier output/.")
+    print(f"\\nTerminé : {total} lots créés dans le dossier output/.")
     print("Aucune vidéo n'a été publiée ni mise en ligne.")
 
 
