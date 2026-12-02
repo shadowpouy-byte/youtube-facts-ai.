@@ -3,12 +3,14 @@
     "title": "Le poulpe a trois cœurs",
     "fact": "Le poulpe possède trois cœurs : deux envoient le sang vers les branchies et un vers le reste du corps.",
     "source": "Smithsonian Ocean — https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
-    "visual_query": "octopus"
+    "visual_query": "octopus",
+    "narration": "Le poulpe possède trois cœurs. Deux envoient le sang vers les branchies, où il se charge en oxygène. Le troisième distribue le sang au reste du corps. Et ce n'est pas tout : lorsqu'il nage, son cœur principal ralentit fortement. C'est une des raisons pour lesquelles le poulpe se déplace souvent en rampant plutôt qu'en nageant."
   },
   {
     "title": "Une journée sur Vénus",
     "fact": "Vénus tourne si lentement sur elle-même qu'un jour sidéral y dure plus longtemps que son année : environ 243 jours terrestres contre 225.",
     "source": "NASA Science — https://science.nasa.gov/venus/venus-facts/",
-    "visual_query": "Venus planet"
+    "visual_query": "Venus planet",
+    "narration": "Sur Vénus, un jour sidéral dure environ 243 jours terrestres, alors que la planète fait le tour du Soleil en environ 225 jours. Autrement dit, elle met plus de temps à tourner sur elle-même qu'à faire une année complète. Vénus tourne aussi dans le sens opposé à la plupart des planètes : le Soleil s'y lèverait à l'ouest."
   }
 ]
