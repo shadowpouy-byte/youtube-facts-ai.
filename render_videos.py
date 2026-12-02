@@ -18,7 +18,7 @@ ROOT = Path(__file__).parent
 OUTPUT = ROOT / "output"
 ASSETS = ROOT / "assets"
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-VOICES = {"faits-incroyables": "fr-FR-HenriNeural", "le-saviez-vous": "fr-FR-DeniseNeural"}
+VOICES = {"curiosites-du-monde": "fr-FR-DeniseNeural"}
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
 IMAGE_CACHE = {}
 
@@ -175,10 +175,12 @@ def render_one(fact, channel, index):
     image_info = IMAGE_CACHE[cache_key]
     images = [item["path"] for item in image_info]
     if not images:
-        fallback = workdir/"scene-fallback.jpg"
-        make_fallback_background(fallback, index)
-        images = [fallback]
-        credit_text = "Fond graphique original généré par le projet. Aucun visuel tiers utilisé.\n"
+        images = []
+        for scene_number in range(1, 4):
+            fallback = workdir / f"scene-fallback-{scene_number}.jpg"
+            make_fallback_background(fallback, index * 10 + scene_number)
+            images.append(fallback)
+        credit_text = "Trois fonds graphiques originaux générés par le projet. Aucun visuel tiers utilisé.\n"
     else:
         while len(images) < 3:
             images.append(images[len(images) % len(images)])
