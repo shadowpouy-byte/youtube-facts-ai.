@@ -11,14 +11,14 @@ CHANNELS = [
         "name": "Faits Incroyables",
         "slug": "faits-incroyables",
         "tone": "énergique, mystérieux et accessible",
-        "seconds": 45,
+        "seconds": 20,
         "hashtags": "#faits #incroyable #shorts",
     },
     {
         "name": "Le Saviez-Vous",
         "slug": "le-saviez-vous",
         "tone": "curieux, clair et pédagogique",
-        "seconds": 60,
+        "seconds": 25,
         "hashtags": "#savoirculture #culturegenerale #shorts",
     },
 ]
@@ -43,13 +43,15 @@ def slugify(value):
     return value.strip("-") or "fait"
 
 
-def make_voiceover(fact):
-    detail = fact["fact"].strip()
-    return (
-        f"Tu savais que {detail}\n\n"
-        "C'est un fait étonnant, mais bien réel !\n"
-        "Et toi, tu le connaissais ? Dis-le en commentaire !"
-    )
+def make_voiceover(fact, channel=None):
+    detail = fact.get("narration", fact["fact"]).strip()
+    if channel and channel["slug"] == "faits-incroyables":
+        intro = "Tu ne vas pas le croire : "
+        outro = "Incroyable, non ?"
+    else:
+        intro = "Le savais-tu ? "
+        outro = "Voilà une info étonnante à retenir !"
+    return f"{intro}{detail}\n\n{outro}"
 
 
 def timestamp(seconds):
@@ -87,7 +89,7 @@ def make_srt(voiceover, target_seconds):
 def make_draft(fact, channel):
     title = fact["title"].strip()
     source = fact["source"].strip()
-    voiceover = make_voiceover(fact)
+    voiceover = make_voiceover(fact, channel)
     return f"""# {title}
 
 **Chaîne :** {channel["name"]}
@@ -138,7 +140,7 @@ def main():
         channel_dir.mkdir(exist_ok=True)
         for index, fact in enumerate(facts, start=1):
             filename = f"{index:02d}-{slugify(fact['title'])}"
-            voiceover = make_voiceover(fact)
+            voiceover = make_voiceover(fact, channel)
             (channel_dir / f"{filename}.md").write_text(
                 make_draft(fact, channel), encoding="utf-8"
             )
