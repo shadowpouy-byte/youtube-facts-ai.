@@ -1,27 +1,52 @@
 name: Générer les contenus YouTube
 
-concurrency:
-  group: youtube-content-${{ github.ref }}
-  cancel-in-progress: true
-
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
+    inputs:
+      start_index:
+        description: "Numéro du premier sujet (0 pour commencer, 10 pour le lot suivant)"
+        required: true
+        default: "0"
+        type: string
+      max_videos:
+        description: "Nombre de vidéos à préparer (1 à 20 par lot)"
+        required: true
+        default: "10"
+        type: string
 
 permissions:
   contents: read
 
+concurrency:
+  group: youtube-content-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      START_INDEX: ${{ inputs.start_index }}
+      MAX_VIDEOS: ${{ inputs.max_videos }}
     steps:
+      - name: Vérifier les paramètres du lot
+        shell: bash
+        run: |
+          if ! [[ "$START_INDEX" =~ ^[0-9]+$ ]]; then
+            echo "START_INDEX doit être un nombre entier positif."
+            exit 1
+          fi
+          if ! [[ "$MAX_VIDEOS" =~ ^[0-9]+$ ]] || [ "$MAX_VIDEOS" -lt 1 ] || [ "$MAX_VIDEOS" -gt 20 ]; then
+            echo "MAX_VIDEOS doit être compris entre 1 et 20."
+            exit 1
+          fi
       - name: Récupérer le projet
         uses: actions/checkout@v4
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
       - name: Installer FFmpeg
         run: |
           sudo apt-get update
@@ -35,7 +60,7 @@ jobs:
       - name: Rendre les contenus disponibles
         uses: actions/upload-artifact@v4
         with:
-          name: contenus-youtube
+          name: contenus-youtube-lot-${{ inputs.start_index }}
           path: output/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
